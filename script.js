@@ -73,13 +73,13 @@ ctrl.addBinding(config, 'theme', {
 ctrl.on('change', sync);
 update();
 
-// make tweakpane panel draggable
 const tweakClass = 'div.tp-dfwv';
 const d = Draggable.create(tweakClass, {
   type: 'x,y',
   allowEventDefault: true,
   trigger: tweakClass + ' button.tp-rotv_b'
 });
+
 document.querySelector(tweakClass).addEventListener('dblclick', () => {
   gsap.to(tweakClass, {
     x: `+=${d[0].x * -1}`,
