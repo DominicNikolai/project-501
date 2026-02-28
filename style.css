@@ -10,8 +10,6 @@
     font-family: 'Gloria Hallelujah', cursive;
     font-size: 0.875rem;
     position: absolute;
-    /* left: calc(100% + 1rem); */
-    /* top: 65%; */
     opacity: 0.7;
     color: canvasText;
     pointer-events: none;
