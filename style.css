@@ -3,7 +3,6 @@
 @layer normalize, base, demo, explode, transitions, intel;
 
 @layer intel {
-
   header {
     position: relative;
   }
@@ -17,7 +16,6 @@
     color: canvasText;
     pointer-events: none;
 
-
     &.arrow--detail {
       opacity: 0;
       transition: opacity 0.26s ease-out;
@@ -29,7 +27,7 @@
       svg {
         left: 90%;
         scale: -0.8;
-        rotate: 160deg
+        rotate: 160deg;
       }
     }
     &.arrow--instruction {
@@ -37,10 +35,10 @@
       right: 35%;
       scale: 1.25;
 
-     span {
-      display: inline-block;
-      rotate: 15deg;
-     }
+      span {
+        display: inline-block;
+        rotate: 15deg;
+      }
 
       svg {
         top: 100%;
@@ -70,7 +68,6 @@
     opacity: 0.7;
     transition: opacity 0.5s 1s;
   }
-
 }
 
 @layer transitions {
@@ -83,7 +80,7 @@
   .stickies .backdrop {
     transform: translate3d(0, 100%, 0);
   }
-  
+
   /* unexploded transitions */
   .scene {
     transition: transform 1s 1s;
@@ -92,7 +89,10 @@
     overflow: hidden;
   }
   .container .backdrop-shadow::before {
-    transition: opacity 1s, translate 1s, filter 1s;
+    transition:
+      opacity 1s,
+      translate 1s,
+      filter 1s;
   }
   .stickies .frame::before {
     transition: opacity 1s;
@@ -137,7 +137,10 @@
       transition: transform 1s;
     }
     .container .backdrop-shadow::before {
-      transition: opacity 1s 1s, translate 1s 1s, filter 1s 1s;
+      transition:
+        opacity 1s 1s,
+        translate 1s 1s,
+        filter 1s 1s;
     }
     .stickies,
     .dummy,
@@ -177,7 +180,9 @@
 }
 
 @layer explode {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transform-style: preserve-3d;
   }
 
@@ -185,7 +190,7 @@
     overflow: hidden;
     timeline-scope: --content, --main;
   }
-  
+
   body {
     background: light-dark(hsl(0 0% 80%), hsl(0 0% 90%));
     perspective: 1400px;
@@ -207,8 +212,9 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
-    
-    .frame, .backdrop {
+
+    .frame,
+    .backdrop {
       animation-name: frame-entry, frame-exit;
       animation-fill-mode: both;
       animation-timing-function: linear;
@@ -226,7 +232,7 @@
         opacity: 0.8;
         filter: blur(0px);
         translate: 0 0;
-        
+
         &::after {
           content: '';
           position: absolute;
@@ -258,7 +264,7 @@
       }
     }
   }
-  
+
   .dummy {
     width: 100%;
     position: fixed;
@@ -266,12 +272,15 @@
     pointer-events: none;
     animation: scroll both linear;
     animation-timeline: --content;
-    
-    p, h2, header, footer {
+
+    p,
+    h2,
+    header,
+    footer {
       opacity: 0;
     }
   }
-  
+
   .container {
     transform-style: preserve-3d;
     scroll-snap-type: y proximity;
@@ -318,7 +327,7 @@
   h1.fluid {
     --font-level: 6;
     font-style: italic;
-    
+
     span:last-of-type {
       font-weight: 300;
     }
@@ -327,16 +336,16 @@
     width: 100%;
   }
 
-  .backdrop, .window {
+  .backdrop,
+  .window {
     grid-column: 2;
     grid-row: 1;
     z-index: -1;
-    
+
     grid-row: 1 / -1;
     position: sticky;
     top: 0;
     /* height: 100vh; */
-
   }
 
   .backdrop::before {
@@ -371,7 +380,8 @@
         inset: calc(var(--frame) * 1.5) var(--frame);
         position: absolute;
         border-radius: calc(var(--radius) * 1px);
-        box-shadow: 0 0 calc(var(--radius) * 1px) 0px light-dark(hsl(0 0% 20%), #000) inset;
+        box-shadow: 0 0 calc(var(--radius) * 1px) 0px
+          light-dark(hsl(0 0% 20%), #000) inset;
       }
 
       &::after {
@@ -404,7 +414,7 @@
     height: 100vh;
     translate: 0 0;
   }
-  
+
   header {
     height: 100vh;
     display: grid;
@@ -478,7 +488,7 @@
       grid-row: 1;
       margin-top: calc(var(--margin) * 1vh);
     }
-    
+
     scroll-snap-align: center;
     grid-column: 1 / -1;
     display: grid;
@@ -543,8 +553,9 @@
     display: grid;
     place-items: center;
     min-height: 100vh;
-    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
-      Helvetica, Arial, sans-serif, system-ui;
+    font-family:
+      'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue', Helvetica,
+      Arial, sans-serif, system-ui;
   }
 
   .scene::before {
@@ -554,11 +565,8 @@
     height: 100vh;
     width: 100vw;
     position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size))
         calc(var(--size) * 0.36) 50% / var(--size) var(--size),
       linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
         calc(var(--size) * 0.32) / var(--size) var(--size);
